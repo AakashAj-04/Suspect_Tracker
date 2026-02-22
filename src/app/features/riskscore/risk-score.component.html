@@ -1,0 +1,14 @@
+<div *ngIf="suspect" class="risk-card">
+
+  <div class="title">Risk Intelligence</div>
+
+  <div class="score">
+    {{ score }}
+  </div>
+
+  <div class="category"
+       [ngClass]="riskCategory.toLowerCase()">
+    {{ riskCategory }} Risk
+  </div>
+
+</div>

@@ -1,0 +1,26 @@
+.suspect-card {
+  padding: 12px;
+  margin-bottom: 10px;
+  background: #222;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.suspect-card:hover {
+  background: #333;
+}
+
+.name {
+  font-weight: bold;
+  color: white;
+}
+
+.risk {
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.risk.high { color: red; }
+.risk.medium { color: orange; }
+.risk.low { color: lightgreen; }

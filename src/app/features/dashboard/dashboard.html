@@ -1,0 +1,25 @@
+<div class="app-layout">
+
+  <div class="sidebar glass-panel animate-fade-in">
+    <app-suspect-list
+      (suspectSelected)="onSuspectSelected($event)">
+    </app-suspect-list>
+  </div>
+
+  <div class="map-area glass-panel animate-fade-in" style="animation-delay: 0.1s;">
+    <app-map [selectedSuspect]="selectedSuspect"></app-map>
+  </div>
+
+  <div class="bottom-row">
+
+    <div class="timeline-area glass-panel animate-fade-in" style="animation-delay: 0.2s;">
+      <app-timeline [selectedSuspect]="selectedSuspect"></app-timeline>
+    </div>
+
+    <div class="analytics-area glass-panel animate-fade-in" style="animation-delay: 0.3s;">
+      <app-analytics [selectedSuspect]="selectedSuspect"></app-analytics>
+    </div>
+
+  </div>
+
+</div>

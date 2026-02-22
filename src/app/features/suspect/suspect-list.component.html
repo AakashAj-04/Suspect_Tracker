@@ -1,0 +1,12 @@
+<h3>Suspects</h3>
+
+<div *ngFor="let s of suspects"
+     (click)="select(s)"
+     class="suspect-card">
+
+  <div class="name">{{ s.name }}</div>
+  <div class="risk" [ngClass]="s.riskLevel.toLowerCase()">
+    Risk: {{ s.riskLevel }}
+  </div>
+
+</div>

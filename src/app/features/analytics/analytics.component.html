@@ -1,0 +1,35 @@
+<div class="analytics-header section-title">
+  <span class="icon">📊</span> Analytics & Risk Assessment
+</div>
+
+<div *ngIf="selectedSuspect; else noData" class="analytics-content">
+
+  <div class="top-stats">
+    <app-risk-score [suspect]="selectedSuspect" class="risk-widget"></app-risk-score>
+    <div class="summary-card glass-panel">
+      <div class="stat-label">Total Movements</div>
+      <div class="stat-value">{{ selectedSuspect.movements.length }}</div>
+      <div class="stat-label mt-2">Base Risk</div>
+      <div class="stat-value highlight-{{selectedSuspect.riskLevel.toLowerCase()}}">
+        {{ selectedSuspect.riskLevel }}
+      </div>
+    </div>
+  </div>
+
+  <div class="charts-grid mt-3">
+    <div class="chart-container glass-panel">
+      <canvas #activityChart></canvas>
+    </div>
+    <div class="chart-container glass-panel">
+      <canvas #durationChart></canvas>
+    </div>
+  </div>
+
+</div>
+
+<ng-template #noData>
+  <div class="empty-state">
+    <span class="icon">🔍</span>
+    <p>Select a suspect to view detailed analytics</p>
+  </div>
+</ng-template>

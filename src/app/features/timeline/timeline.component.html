@@ -1,0 +1,22 @@
+<h3>Timeline</h3>
+
+<div *ngIf="selectedSuspect; else noData">
+
+  <div *ngFor="let m of selectedSuspect.movements" class="timeline-item">
+
+    <div class="time">
+      {{ m.timestamp | date:'shortTime' }}
+    </div>
+
+    <div class="details">
+      <strong>{{ m.locationName }}</strong>
+      <div>Duration: {{ m.durationMinutes }} mins</div>
+    </div>
+
+  </div>
+
+</div>
+
+<ng-template #noData>
+  <p>Select a suspect to view timeline</p>
+</ng-template>
