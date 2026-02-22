@@ -1,6 +1,138 @@
-.card {
-  padding: 15px;
-  background: #ffffff;
-  border-radius: 6px;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+.analytics-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+}
+
+.top-stats {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 16px;
+  width: 100%;
+}
+
+.top-stats > * {
+  flex: 1;
+  min-width: 200px; 
+  display: flex;
+}
+
+.summary-card {
+  flex: 1;
+  width: 100%;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center; 
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.flex-row-card {
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+}
+
+.flex-row-card .stat-label {
+  margin: 0;
+}
+
+.flex-row-card .stat-value {
+  margin: 0;
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stat-value {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-top: 2px;
+}
+
+.highlight-high { color: var(--status-high); }
+.highlight-medium { color: var(--status-medium); }
+.highlight-low { color: var(--status-low); }
+
+.charts-grid {
+  display: flex;
+  flex-direction: column; 
+  gap: 12px;
+  flex-grow: 1;
+}
+
+@media (min-width: 600px) {
+  .charts-grid {
+    flex-direction: row;
+  }
+  .charts-grid > * {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+.chart-container {
+  padding: 12px;
+  min-height: 180px; 
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative; 
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.canvas-wrapper {
+  position: relative;
+  flex-grow: 1;
+  width: 100%;
+  min-height: 0; 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+canvas {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.chart-heading {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+  align-self: flex-start;
+  width: 100%;
+  border-bottom: 1px solid var(--border-light);
+  padding-bottom: 4px;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  height: 100%;
+  text-align: center;
+  gap: 12px;
+  font-size: 0.95rem;
+}
+
+.empty-state .icon {
+  font-size: 2rem;
+  opacity: 0.5;
 }

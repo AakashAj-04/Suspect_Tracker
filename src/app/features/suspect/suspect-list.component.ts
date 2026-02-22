@@ -1,12 +1,12 @@
-import { Component, EventEmitter, Output, OnInit, inject } from '@angular/core';
+import { Component, EventEmitter, Output, OnInit, inject, ChangeDetectorRef } from '@angular/core';
 import { Suspect } from '../../shared/models/suspect.model';
-import { CommonModule } from '@angular/common';
+
 import { SuspectService } from '../../core/services/suspect.service';
 
 @Component({
   selector: 'app-suspect-list',
   standalone: true,
-  imports:[CommonModule],
+  imports: [],
   templateUrl: './suspect-list.component.html',
   styleUrl: './suspect-list.component.scss'
 })
@@ -16,21 +16,21 @@ export class SuspectListComponent implements OnInit {
   
   suspects: Suspect[] = [];
   loading = true;
+  activeSuspectId: number | null = null;
 
   private suspectService = inject(SuspectService);
+  private cdr = inject(ChangeDetectorRef);
 
   ngOnInit() {
     this.suspectService.getSuspects().subscribe(data => {
       this.suspects = data;
       this.loading = false;
-      // Optionally auto-select the first one
-      if (this.suspects.length > 0) {
-        this.select(this.suspects[0]);
-      }
+      this.cdr.markForCheck();
     });
   }
 
   select(s: Suspect) {
+    this.activeSuspectId = s.id;
     this.suspectSelected.emit(s);
   }
 }

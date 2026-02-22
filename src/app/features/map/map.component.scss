@@ -2,18 +2,25 @@
   display: block;
   height: 100%;
   width: 100%;
+  position: relative; 
 }
 
 #map {
   height: 100%;
   width: 100%;
-  background-color: var(--bg-base); /* match dark theme before tiles load */
+  min-height: 400px; 
+  background-color: var(--bg-base); 
+  border-radius: var(--radius-md); 
+  z-index: 1; 
 }
 
-/* Base leaflet adjustments for dark mode */
 ::ng-deep .leaflet-top,
 ::ng-deep .leaflet-bottom {
-  z-index: 400; /* Prevent overlap with dialogs/panels */
+  z-index: 400; 
+}
+
+::ng-deep .leaflet-container {
+  border-radius: var(--radius-md) !important;
 }
 
 ::ng-deep .leaflet-popup-content-wrapper,
@@ -24,7 +31,6 @@
   border-radius: var(--radius-sm);
 }
 
-/* Custom Marker Styling */
 ::ng-deep .custom-map-marker {
   display: flex;
   align-items: center;
@@ -45,10 +51,6 @@
 }
 
 @keyframes pulse-ring {
-  0% {
-    box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.7);
-  }
-  100% {
-    box-shadow: 0 0 0 15px rgba(6, 182, 212, 0);
-  }
+  0% { box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.7); }
+  100% { box-shadow: 0 0 0 15px rgba(6, 182, 212, 0); }
 }

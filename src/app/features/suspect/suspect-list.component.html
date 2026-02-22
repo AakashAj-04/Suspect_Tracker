@@ -1,12 +1,36 @@
-<h3>Suspects</h3>
-
-<div *ngFor="let s of suspects"
-     (click)="select(s)"
-     class="suspect-card">
-
-  <div class="name">{{ s.name }}</div>
-  <div class="risk" [ngClass]="s.riskLevel.toLowerCase()">
-    Risk: {{ s.riskLevel }}
+<div class="list-header">
+  <div class="section-title">
+    <span class="icon">👥</span> Suspect Watchlist
   </div>
+  <div class="search-bar">
+    <input type="text" placeholder="Search suspects..." class="search-input">
+  </div>
+</div>
 
+<div class="suspects-container">
+  @if (loading) {
+    <div class="loading-state">
+      <div class="spinner"></div>
+      <span>Loading Intelligence...</span>
+    </div>
+  }
+
+  @for (s of suspects; track s; let i = $index) {
+    <div
+      (click)="select(s)"
+      class="suspect-card glass-panel animate-fade-in"
+      [class.active]="activeSuspectId === s.id"
+      [style.animation-delay]="(i * 0.05) + 's'">
+      <div class="avatar-circle status-{{ s.riskLevel.toLowerCase() }}">
+        {{ s.name.charAt(0) }}
+      </div>
+      <div class="card-content">
+        <div class="name">{{ s.name }}</div>
+        <div class="last-seen">Last seen: {{ s.movements[s.movements.length - 1]?.locationName || 'Unknown' }}</div>
+      </div>
+      <div class="risk-badge badge-{{ s.riskLevel.toLowerCase() }}">
+        {{ s.riskLevel }}
+      </div>
+    </div>
+  }
 </div>

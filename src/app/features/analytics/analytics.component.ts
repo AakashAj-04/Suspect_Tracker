@@ -1,8 +1,8 @@
 import { Component, Input, OnChanges, SimpleChanges, ViewChild, ElementRef, AfterViewInit } from '@angular/core';
 import { Suspect } from '../../shared/models/suspect.model';
 import { AnalyticsService } from '../../core/services/analytics';
-import { RiskScoreComponent } from '../riskscore/risk-score.component';
-import { CommonModule } from '@angular/common';
+import { RiskScoreComponent } from './riskscore/risk-score.component';
+
 import Chart, { ChartConfiguration } from 'chart.js/auto';
 
 @Component({
@@ -10,7 +10,7 @@ import Chart, { ChartConfiguration } from 'chart.js/auto';
   standalone: true,
   templateUrl: './analytics.component.html',
   styleUrl: './analytics.component.scss',
-  imports:[RiskScoreComponent,CommonModule]
+  imports: [RiskScoreComponent]
 })
 export class AnalyticsComponent implements OnChanges, AfterViewInit {
 
@@ -37,7 +37,7 @@ export class AnalyticsComponent implements OnChanges, AfterViewInit {
 
   ngOnChanges(changes: SimpleChanges) {
     if (changes['selectedSuspect'] && !changes['selectedSuspect'].firstChange) {
-      // Small timeout to let *ngIf render the canvas elements if they were completely hidden
+
       setTimeout(() => this.updateCharts(), 50);
     }
   }

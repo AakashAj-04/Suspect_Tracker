@@ -1,12 +1,12 @@
 import { Component, Input } from '@angular/core';
-import { CommonModule, NgIf } from '@angular/common';
-import { Suspect } from '../../shared/models/suspect.model';
-import { AnalyticsService } from '../../core/services/analytics';
+import { CommonModule } from '@angular/common';
+import { Suspect } from '../../../shared/models/suspect.model';
+import { AnalyticsService } from '../../../core/services/analytics';
 
 @Component({
   selector: 'app-risk-score',
   standalone: true,
-  imports: [NgIf,CommonModule],
+  imports: [CommonModule],
   templateUrl: './risk-score.component.html',
   styleUrls: ['./risk-score.component.scss']
 })

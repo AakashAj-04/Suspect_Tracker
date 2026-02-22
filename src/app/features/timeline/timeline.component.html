@@ -1,22 +1,38 @@
-<h3>Timeline</h3>
-
-<div *ngIf="selectedSuspect; else noData">
-
-  <div *ngFor="let m of selectedSuspect.movements" class="timeline-item">
-
-    <div class="time">
-      {{ m.timestamp | date:'shortTime' }}
-    </div>
-
-    <div class="details">
-      <strong>{{ m.locationName }}</strong>
-      <div>Duration: {{ m.durationMinutes }} mins</div>
-    </div>
-
-  </div>
-
+<div class="timeline-header section-title">
+  <span class="icon">⏱️</span> Movement Timeline
 </div>
 
-<ng-template #noData>
-  <p>Select a suspect to view timeline</p>
-</ng-template>
+@if (selectedSuspect) {
+  <div class="timeline-container">
+    @for (m of selectedSuspect.movements; track m; let i = $index) {
+      <div class="timeline-item animate-fade-in" [style.animation-delay]="(i * 0.1) + 's'">
+        <div class="timeline-marker">
+          <div class="dot pulse"></div>
+          @if (i < selectedSuspect.movements.length - 1) {
+            <div class="line"></div>
+          }
+        </div>
+        <div class="timeline-content glass-panel">
+          <div class="timeline-time">
+            <span class="icon">🕒</span> {{ m.timestamp | date:'shortTime' }}
+          </div>
+          <div class="timeline-details">
+            <strong>{{ m.locationName }}</strong>
+            <div class="meta">
+              @if (m.activityTag) {
+                <span class="badge">{{ m.activityTag }}</span>
+              }
+              <span class="duration">{{ m.durationMinutes }} mins</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+} @else {
+  <div class="empty-state">
+    <span class="icon">🔍</span>
+    <p>Select a suspect to view their timeline</p>
+  </div>
+}
+

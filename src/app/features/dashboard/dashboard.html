@@ -6,18 +6,40 @@
     </app-suspect-list>
   </div>
 
-  <div class="map-area glass-panel animate-fade-in" style="animation-delay: 0.1s;">
-    <app-map [selectedSuspect]="selectedSuspect"></app-map>
-  </div>
-
-  <div class="bottom-row">
-
-    <div class="timeline-area glass-panel animate-fade-in" style="animation-delay: 0.2s;">
-      <app-timeline [selectedSuspect]="selectedSuspect"></app-timeline>
+  <div class="main-scrollable-area">
+    
+    <div class="map-area glass-panel animate-fade-in" style="animation-delay: 0.1s;">
+      <app-map [selectedSuspect]="selectedSuspect"></app-map>
     </div>
 
-    <div class="analytics-area glass-panel animate-fade-in" style="animation-delay: 0.3s;">
-      <app-analytics [selectedSuspect]="selectedSuspect"></app-analytics>
+    <div class="bottom-content-area">
+      
+      <div class="details-row">
+        <div class="timeline-area glass-panel animate-fade-in" style="animation-delay: 0.2s;">
+          <app-timeline [selectedSuspect]="selectedSuspect"></app-timeline>
+        </div>
+
+        <div class="analytics-area glass-panel animate-fade-in" style="animation-delay: 0.3s;">
+          <app-analytics [selectedSuspect]="selectedSuspect"></app-analytics>
+        </div>
+      </div>
+
+      @if (selectedSuspect) {
+        <div class="charts-row animate-fade-in" style="animation-delay: 0.4s;">
+          <div class="chart-container glass-panel">
+            <div class="chart-heading">Activity Breakdown</div>
+            <div class="canvas-wrapper">
+              <canvas #activityChartDashboard></canvas>
+            </div>
+          </div>
+          <div class="chart-container glass-panel">
+            <div class="chart-heading">Duration Trend (mins)</div>
+            <div class="canvas-wrapper">
+              <canvas #durationChartDashboard></canvas>
+            </div>
+          </div>
+        </div>
+      }
     </div>
 
   </div>
