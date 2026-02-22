@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { Suspect } from '../../shared/models/suspect.model';
 import { CommonModule } from '@angular/common';
 
@@ -11,6 +11,6 @@ import { CommonModule } from '@angular/common';
 })
 export class TimelineComponent {
 
-  @Input() selectedSuspect: Suspect | null = null;
+  selectedSuspect = input<Suspect | null>(null);
 
 }

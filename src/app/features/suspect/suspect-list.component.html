@@ -8,14 +8,14 @@
 </div>
 
 <div class="suspects-container">
-  @if (loading) {
+  @if (suspects().length === 0) {
     <div class="loading-state">
       <div class="spinner"></div>
       <span>Loading Intelligence...</span>
     </div>
   }
 
-  @for (s of suspects; track s; let i = $index) {
+  @for (s of suspects(); track s; let i = $index) {
     <div
       (click)="select(s)"
       class="suspect-card glass-panel animate-fade-in"

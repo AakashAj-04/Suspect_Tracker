@@ -1,7 +1,7 @@
-import { Component, Input } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Suspect } from '../../../shared/models/suspect.model';
-import { AnalyticsService } from '../../../core/services/analytics';
+import { AnalyticsService } from '../../../core/services/analytics.service';
 
 @Component({
   selector: 'app-risk-score',
@@ -12,13 +12,14 @@ import { AnalyticsService } from '../../../core/services/analytics';
 })
 export class RiskScoreComponent {
 
-  @Input() suspect: Suspect | null = null;
+  suspect = input<Suspect | null>(null);
 
   constructor(private analyticsService: AnalyticsService) {}
 
   get score(): number {
-    if (!this.suspect) return 0;
-    return this.analyticsService.calculateRiskScore(this.suspect);
+    const s = this.suspect();
+    if (!s) return 0;
+    return this.analyticsService.calculateRiskScore(s);
   }
 
   get riskCategory(): string {

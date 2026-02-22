@@ -1,10 +1,12 @@
-import { Component, AfterViewInit, OnChanges, SimpleChanges, ViewChild, ElementRef } from '@angular/core';
+import { Component, ViewChild, ElementRef, inject, effect } from '@angular/core';
 import { Suspect } from '../../shared/models/suspect.model';
 import { SuspectListComponent } from '../suspect/suspect-list.component';
 import { MapComponent } from '../map/map.component';
 import { TimelineComponent } from '../timeline/timeline.component';
 import { AnalyticsComponent } from '../analytics/analytics.component';
+import { SuspectService } from '../../core/services/suspect.service';
 import Chart, { ChartConfiguration } from 'chart.js/auto';
+import { toSignal } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-dashboard',
@@ -20,26 +22,31 @@ import Chart, { ChartConfiguration } from 'chart.js/auto';
 })
 export class DashboardComponent {
 
-  selectedSuspect: Suspect | null = null;
+  private suspectService = inject(SuspectService);
+
+  selectedSuspect = toSignal(this.suspectService.selectedSuspect$, { initialValue: null });
+  
   private activityChart: Chart | null = null;
   private durationChart: Chart | null = null;
 
   @ViewChild('activityChartDashboard') activityChartCanvas!: ElementRef<HTMLCanvasElement>;
   @ViewChild('durationChartDashboard') durationChartCanvas!: ElementRef<HTMLCanvasElement>;
 
-  onSuspectSelected(s: Suspect) {
-    this.selectedSuspect = s;
-    setTimeout(() => this.updateCharts(), 50);
+  constructor() {
+    effect(() => {
+      const suspect = this.selectedSuspect();
+      if (suspect) {
+        setTimeout(() => this.updateCharts(suspect), 50);
+      }
+    });
   }
 
-  private updateCharts() {
-    if (!this.selectedSuspect) return;
-
-    this.renderActivityChart();
-    this.renderDurationChart();
+  private updateCharts(suspect: Suspect) {
+    this.renderActivityChart(suspect);
+    this.renderDurationChart(suspect);
   }
 
-  private renderActivityChart() {
+  private renderActivityChart(suspect: Suspect) {
     if (!this.activityChartCanvas) return;
     const canvas = this.activityChartCanvas.nativeElement;
 
@@ -47,7 +54,7 @@ export class DashboardComponent {
       this.activityChart.destroy();
     }
 
-    const tags = this.selectedSuspect!.movements.map(m => m.activityTag || 'Unknown');
+    const tags = suspect.movements.map(m => m.activityTag || 'Unknown');
     const tagCounts = tags.reduce((acc, tag) => {
       acc[tag] = (acc[tag] || 0) + 1;
       return acc;
@@ -86,7 +93,7 @@ export class DashboardComponent {
     this.activityChart = new Chart(canvas, config);
   }
 
-  private renderDurationChart() {
+  private renderDurationChart(suspect: Suspect) {
     if (!this.durationChartCanvas) return;
     const canvas = this.durationChartCanvas.nativeElement;
 
@@ -94,8 +101,8 @@ export class DashboardComponent {
       this.durationChart.destroy();
     }
 
-    const labels = this.selectedSuspect!.movements.map((_, i) => `Stop ${i + 1}`);
-    const data = this.selectedSuspect!.movements.map(m => m.durationMinutes);
+    const labels = suspect.movements.map((_, i) => `Stop ${i + 1}`);
+    const data = suspect.movements.map(m => m.durationMinutes);
 
     const config: ChartConfiguration = {
       type: 'line',

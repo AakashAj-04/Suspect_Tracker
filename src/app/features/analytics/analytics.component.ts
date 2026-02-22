@@ -1,6 +1,6 @@
-import { Component, Input, OnChanges, SimpleChanges, ViewChild, ElementRef, AfterViewInit } from '@angular/core';
+import { Component, input, effect, ViewChild, ElementRef } from '@angular/core';
 import { Suspect } from '../../shared/models/suspect.model';
-import { AnalyticsService } from '../../core/services/analytics';
+import { AnalyticsService } from '../../core/services/analytics.service';
 import { RiskScoreComponent } from './riskscore/risk-score.component';
 
 import Chart, { ChartConfiguration } from 'chart.js/auto';
@@ -12,9 +12,9 @@ import Chart, { ChartConfiguration } from 'chart.js/auto';
   styleUrl: './analytics.component.scss',
   imports: [RiskScoreComponent]
 })
-export class AnalyticsComponent implements OnChanges, AfterViewInit {
+export class AnalyticsComponent {
 
-  @Input() selectedSuspect: Suspect | null = null;
+  selectedSuspect = input<Suspect | null>(null);
   
   @ViewChild('activityChart') activityChartRef!: ElementRef<HTMLCanvasElement>;
   @ViewChild('durationChart') durationChartRef!: ElementRef<HTMLCanvasElement>;
@@ -22,39 +22,34 @@ export class AnalyticsComponent implements OnChanges, AfterViewInit {
   private activityChart: Chart | null = null;
   private durationChart: Chart | null = null;
 
-  constructor(private analyticsService: AnalyticsService) {}
+  constructor(private analyticsService: AnalyticsService) {
+    effect(() => {
+      const suspect = this.selectedSuspect();
+      if (suspect) {
+        setTimeout(() => this.updateCharts(suspect), 50);
+      }
+    });
+  }
 
   get riskScore(): number {
-    if (!this.selectedSuspect) return 0;
-    return this.analyticsService.calculateRiskScore(this.selectedSuspect);
+    const s = this.selectedSuspect();
+    if (!s) return 0;
+    return this.analyticsService.calculateRiskScore(s);
   }
 
-  ngAfterViewInit() {
-    if (this.selectedSuspect) {
-      this.updateCharts();
-    }
+  private updateCharts(suspect: Suspect | null) {
+    if (!suspect || !this.activityChartRef || !this.durationChartRef) return;
+
+    this.renderActivityChart(suspect);
+    this.renderDurationChart(suspect);
   }
 
-  ngOnChanges(changes: SimpleChanges) {
-    if (changes['selectedSuspect'] && !changes['selectedSuspect'].firstChange) {
-
-      setTimeout(() => this.updateCharts(), 50);
-    }
-  }
-
-  private updateCharts() {
-    if (!this.selectedSuspect || !this.activityChartRef || !this.durationChartRef) return;
-
-    this.renderActivityChart();
-    this.renderDurationChart();
-  }
-
-  private renderActivityChart() {
+  private renderActivityChart(suspect: Suspect) {
     if (this.activityChart) {
       this.activityChart.destroy();
     }
 
-    const tags = this.selectedSuspect!.movements.map(m => m.activityTag || 'Unknown');
+    const tags = suspect.movements.map(m => m.activityTag || 'Unknown');
     const tagCounts = tags.reduce((acc, tag) => {
       acc[tag] = (acc[tag] || 0) + 1;
       return acc;
@@ -91,13 +86,13 @@ export class AnalyticsComponent implements OnChanges, AfterViewInit {
     this.activityChart = new Chart(this.activityChartRef.nativeElement, config);
   }
 
-  private renderDurationChart() {
+  private renderDurationChart(suspect: Suspect) {
     if (this.durationChart) {
       this.durationChart.destroy();
     }
 
-    const labels = this.selectedSuspect!.movements.map((_, i) => `Stop ${i + 1}`);
-    const data = this.selectedSuspect!.movements.map(m => m.durationMinutes);
+    const labels = suspect.movements.map((_, i) => `Stop ${i + 1}`);
+    const data = suspect.movements.map(m => m.durationMinutes);
 
     const config: ChartConfiguration = {
       type: 'line',

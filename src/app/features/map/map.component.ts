@@ -1,4 +1,4 @@
-import { Component, Input, AfterViewInit, OnChanges } from '@angular/core';
+import { Component, AfterViewInit, input, effect } from '@angular/core';
 import * as L from 'leaflet';
 import { Suspect } from '../../shared/models/suspect.model';
 
@@ -8,12 +8,19 @@ import { Suspect } from '../../shared/models/suspect.model';
   templateUrl: './map.component.html',
   styleUrls: ['./map.component.scss']
 })
-export class MapComponent implements AfterViewInit, OnChanges {
+export class MapComponent implements AfterViewInit {
 
-  @Input() selectedSuspect: Suspect | null = null;
+  selectedSuspect = input<Suspect | null>(null);
 
   private map!: L.Map;
   private layerGroup!: L.LayerGroup;
+
+  constructor() {
+    effect(() => {
+      const suspect = this.selectedSuspect();
+      this.updateMapContent(suspect);
+    });
+  }
 
   ngAfterViewInit() {
     this.map = L.map('map', {
@@ -32,13 +39,13 @@ export class MapComponent implements AfterViewInit, OnChanges {
     }, 200);
   }
 
-  ngOnChanges() {
+  private updateMapContent(suspect: Suspect | null) {
     if (!this.map) return;
     this.layerGroup.clearLayers();
 
-    if (!this.selectedSuspect || this.selectedSuspect.movements.length === 0) return;
+    if (!suspect || suspect.movements.length === 0) return;
 
-    const coords = this.selectedSuspect.movements
+    const coords = suspect.movements
       .map(m => [m.latitude, m.longitude]) as L.LatLngExpression[];
 
     const polyline = L.polyline(coords, { 
@@ -51,8 +58,8 @@ export class MapComponent implements AfterViewInit, OnChanges {
     
     this.layerGroup.addLayer(polyline);
 
-    this.selectedSuspect.movements.forEach((movement, index) => {
-      const isLast = index === this.selectedSuspect!.movements.length - 1;
+    suspect.movements.forEach((movement, index) => {
+      const isLast = index === suspect.movements.length - 1;
       
       const customIcon = L.divIcon({
         className: 'custom-map-marker',

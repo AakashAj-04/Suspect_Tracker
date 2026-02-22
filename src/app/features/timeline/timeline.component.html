@@ -2,13 +2,13 @@
   <span class="icon">⏱️</span> Movement Timeline
 </div>
 
-@if (selectedSuspect) {
+@if (selectedSuspect()) {
   <div class="timeline-container">
-    @for (m of selectedSuspect.movements; track m; let i = $index) {
+    @for (m of selectedSuspect()!.movements; track m; let i = $index) {
       <div class="timeline-item animate-fade-in" [style.animation-delay]="(i * 0.1) + 's'">
         <div class="timeline-marker">
           <div class="dot pulse"></div>
-          @if (i < selectedSuspect.movements.length - 1) {
+          @if (i < selectedSuspect()!.movements.length - 1) {
             <div class="line"></div>
           }
         </div>

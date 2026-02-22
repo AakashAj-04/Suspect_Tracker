@@ -2,20 +2,20 @@
   <span class="icon">📊</span> Risk Assessment
 </div>
 
-@if (selectedSuspect) {
+@if (selectedSuspect()) {
   <div class="analytics-content">
     <div class="top-stats">
-      <app-risk-score [suspect]="selectedSuspect" class="risk-widget"></app-risk-score>
+      <app-risk-score [suspect]="selectedSuspect()" class="risk-widget"></app-risk-score>
       
       <div class="summary-card glass-panel">
         <div class="stat-label">Total Movements</div>
-        <div class="stat-value">{{ selectedSuspect.movements.length }}</div>
+        <div class="stat-value">{{ selectedSuspect()!.movements.length }}</div>
       </div>
 
       <div class="summary-card glass-panel flex-row-card">
         <div class="stat-label">Base Risk</div>
-        <div class="stat-value highlight-{{selectedSuspect.riskLevel.toLowerCase()}}">
-          {{ selectedSuspect.riskLevel }}
+        <div class="stat-value highlight-{{selectedSuspect()!.riskLevel.toLowerCase()}}">
+          {{ selectedSuspect()!.riskLevel }}
         </div>
       </div>
     </div>

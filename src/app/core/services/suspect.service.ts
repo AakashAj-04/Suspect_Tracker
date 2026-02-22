@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Observable, of } from 'rxjs';
+import { Observable, of, BehaviorSubject } from 'rxjs';
 import { delay } from 'rxjs/operators';
 import { Suspect } from '../../shared/models/suspect.model';
 
@@ -56,7 +56,23 @@ export class SuspectService {
     }
   ];
 
+  private suspectsSubject = new BehaviorSubject<Suspect[]>([]);
+  public suspects$ = this.suspectsSubject.asObservable();
+
+  private selectedSuspectSubject = new BehaviorSubject<Suspect | null>(null);
+  public selectedSuspect$ = this.selectedSuspectSubject.asObservable();
+
+  constructor() {
+    of(this.mockSuspects).pipe(delay(500)).subscribe(data => {
+      this.suspectsSubject.next(data);
+    });
+  }
+
   getSuspects(): Observable<Suspect[]> {
-    return of(this.mockSuspects).pipe(delay(500));
+    return this.suspects$;
+  }
+
+  setSelectedSuspect(suspect: Suspect | null) {
+    this.selectedSuspectSubject.next(suspect);
   }
 }
