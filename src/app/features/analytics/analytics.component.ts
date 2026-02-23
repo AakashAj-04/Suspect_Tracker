@@ -1,9 +1,7 @@
 import { Component, input, effect, ViewChild, ElementRef } from '@angular/core';
 import { Suspect } from '../../shared/models/suspect.model';
-import { AnalyticsService } from '../../core/services/analytics.service';
 import { RiskScoreComponent } from './riskscore/risk-score.component';
 
-import Chart, { ChartConfiguration } from 'chart.js/auto';
 
 @Component({
   selector: 'app-analytics',
@@ -13,118 +11,5 @@ import Chart, { ChartConfiguration } from 'chart.js/auto';
   imports: [RiskScoreComponent]
 })
 export class AnalyticsComponent {
-
   selectedSuspect = input<Suspect | null>(null);
-  
-  @ViewChild('activityChart') activityChartRef!: ElementRef<HTMLCanvasElement>;
-  @ViewChild('durationChart') durationChartRef!: ElementRef<HTMLCanvasElement>;
-
-  private activityChart: Chart | null = null;
-  private durationChart: Chart | null = null;
-
-  constructor(private analyticsService: AnalyticsService) {
-    effect(() => {
-      const suspect = this.selectedSuspect();
-      if (suspect) {
-        setTimeout(() => this.updateCharts(suspect), 50);
-      }
-    });
-  }
-
-  get riskScore(): number {
-    const s = this.selectedSuspect();
-    if (!s) return 0;
-    return this.analyticsService.calculateRiskScore(s);
-  }
-
-  private updateCharts(suspect: Suspect | null) {
-    if (!suspect || !this.activityChartRef || !this.durationChartRef) return;
-
-    this.renderActivityChart(suspect);
-    this.renderDurationChart(suspect);
-  }
-
-  private renderActivityChart(suspect: Suspect) {
-    if (this.activityChart) {
-      this.activityChart.destroy();
-    }
-
-    const tags = suspect.movements.map(m => m.activityTag || 'Unknown');
-    const tagCounts = tags.reduce((acc, tag) => {
-      acc[tag] = (acc[tag] || 0) + 1;
-      return acc;
-    }, {} as Record<string, number>);
-
-    const config: ChartConfiguration = {
-      type: 'radar',
-      data: {
-        labels: Object.keys(tagCounts),
-        datasets: [{
-          label: 'Activity Breakdown',
-          data: Object.values(tagCounts),
-          backgroundColor: 'rgba(6, 182, 212, 0.4)',
-          borderColor: '#06b6d4',
-          pointBackgroundColor: '#3b82f6',
-        }]
-      },
-      options: {
-        responsive: true,
-        plugins: {
-          legend: { display: false }
-        },
-        scales: {
-          r: {
-            grid: { color: 'rgba(255, 255, 255, 0.1)' },
-            angleLines: { color: 'rgba(255, 255, 255, 0.1)' },
-            pointLabels: { color: '#94a3b8' },
-            ticks: { display: false }
-          }
-        }
-      }
-    };
-
-    this.activityChart = new Chart(this.activityChartRef.nativeElement, config);
-  }
-
-  private renderDurationChart(suspect: Suspect) {
-    if (this.durationChart) {
-      this.durationChart.destroy();
-    }
-
-    const labels = suspect.movements.map((_, i) => `Stop ${i + 1}`);
-    const data = suspect.movements.map(m => m.durationMinutes);
-
-    const config: ChartConfiguration = {
-      type: 'line',
-      data: {
-        labels,
-        datasets: [{
-          label: 'Duration (mins)',
-          data,
-          borderColor: '#3b82f6',
-          backgroundColor: 'rgba(59, 130, 246, 0.1)',
-          fill: true,
-          tension: 0.4
-        }]
-      },
-      options: {
-        responsive: true,
-        plugins: {
-          legend: { display: false }
-        },
-        scales: {
-          x: {
-            grid: { color: 'rgba(255, 255, 255, 0.05)' },
-            ticks: { color: '#94a3b8' }
-          },
-          y: {
-            grid: { color: 'rgba(255, 255, 255, 0.05)' },
-            ticks: { color: '#94a3b8' }
-          }
-        }
-      }
-    };
-
-    this.durationChart = new Chart(this.durationChartRef.nativeElement, config);
-  }
 }
